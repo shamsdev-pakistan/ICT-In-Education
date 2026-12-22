@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ICT In Education shares articles about digital learning, educational technology, and modern teaching.">
+  <title>{% block title %}ICT In Education{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="hero">
+  <nav class="topbar">
+    <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+    <a class="brand" href="{{ url_for('home') }}">ICT In Education</a>
+    <button class="search-button" id="searchButton" aria-label="Open search">⌕</button>
+  </nav>
+  <div class="hero-title">
+    <p>Technology • Teaching • Learning</p>
+    <h1>ICT In Education</h1>
+    <span>Inspiring smarter ways to learn and teach</span>
+  </div>
+  <div class="search-panel" id="searchPanel">
+    <form action="{{ url_for('home') }}" method="get">
+      <input type="search" name="q" placeholder="Search educational articles..." value="{{ request.args.get('q','') }}">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="menu-panel" id="menuPanel">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('about') }}">About Us</a>
+  </div>
+</header>
+<main class="main-wrap">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <a href="{{ url_for('home') }}">HOME</a>
+  <a href="{{ url_for('about') }}">ABOUT</a>
+  <p>© 2026 ICT In Education. All rights reserved.</p>
+  <small>Designed to support digital learning and education.</small>
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

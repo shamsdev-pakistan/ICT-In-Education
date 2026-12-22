@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | ICT In Education{% endblock %}
+{% block content %}
+<article class="article-card">
+  <p class="post-date">{{ post.category }} &nbsp; {{ post.date }}</p>
+  <h1>{{ post.title }}</h1>
+  <img class="article-image" src="{{ post.image }}" alt="Educational technology and learning">
+  <div class="article-body">{{ post.body }}</div>
+  <button class="share-button article-share" type="button" data-share-title="{{ post.title }}" data-share-url="{{ request.url }}">Share this article ↗</button>
+</article>
+<section class="comments-section" id="comments">
+  <h2>Leave a Comment</h2>
+  <form method="post" class="comment-form">
+    <label for="name">Your name</label>
+    <input id="name" name="name" maxlength="80" required>
+    <label for="message">Your comment</label>
+    <textarea id="message" name="message" rows="5" maxlength="1500" required></textarea>
+    <button type="submit">Post Comment</button>
+  </form>
+  <h2>Comments</h2>
+  {% for comment in comments %}
+    <div class="comment">
+      <strong>{{ comment.name }}</strong>
+      <p>{{ comment.message }}</p>
+      <small>{{ comment.created_at }}</small>
+    </div>
+  {% else %}
+    <p class="muted">Be the first to comment on this article.</p>
+  {% endfor %}
+</section>
+{% endblock %}

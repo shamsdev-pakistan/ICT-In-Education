@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}ICT In Education | Articles and Resources{% endblock %}
+{% block content %}
+<section class="intro">
+  <h2>Explore ICT in Education</h2>
+  <p>Articles, ideas, and practical insights about technology in teaching and learning.</p>
+</section>
+{% if query %}<p class="results-line">Search results for: <strong>{{ query }}</strong></p>{% endif %}
+<section class="post-list">
+  {% for post in posts %}
+  {% set pid = loop.index %}
+  <article class="post-card">
+    <div class="card-heading">
+      <h2><a href="{{ url_for('post_detail', post_id=POSTS.index(post)+1) if false else '#' }}">{{ post.title }}</a></h2>
+      <button class="share-button" type="button" data-share-title="{{ post.title }}" data-share-url="{{ request.url_root }}post/{{ POSTS.index(post)+1 }}" aria-label="Share article">●</button>
+    </div>
+    <p class="post-date">{{ post.category }} &nbsp; {{ post.date }}</p>
+    <div class="excerpt-row">
+      <img src="{{ post.image }}" alt="Educational technology" loading="lazy">
+      <p>{{ post.excerpt }}</p>
+    </div>
+    <div class="card-actions">
+      <a class="comment-link" href="{{ url_for('post_detail', post_id=POSTS.index(post)+1) }}#comments">▰ &nbsp; Post a Comment</a>
+      <a class="read-more" href="{{ url_for('post_detail', post_id=POSTS.index(post)+1) }}">READ MORE</a>
+    </div>
+  </article>
+  {% else %}
+    <div class="empty-state">No articles found. Try another search term.</div>
+  {% endfor %}
+</section>
+{% endblock %}
